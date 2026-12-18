@@ -24,8 +24,37 @@
   </head>
 
   <body>
-    <p class="notice"><%= notice%> </p>
-    <p class="alert"><%= alert%> </p>
-    <%= yield %>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="site-nav__inner">
+          <%= link_to root_path, class: "site-brand" do %>
+            <span class="site-brand__mark" aria-hidden="true">P</span>
+            <span>Private <span class="site-brand__accent">Events</span></span>
+          <% end %>
+
+          <div class="site-nav__links">
+            <%= link_to "Browse events", root_path, class: "site-nav__link" %>
+            <% if user_signed_in? %>
+              <%= link_to "Create event", new_event_path, class: "site-nav__button" %>
+              <%= link_to current_user.username.presence || "My account", users_show_path, class: "site-nav__link" %>
+              <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "site-nav__sign-out", form_class: "site-nav__form" %>
+            <% else %>
+              <%= link_to "Sign in", new_user_session_path, class: "site-nav__link" %>
+              <%= link_to "Get started", new_user_registration_path, class: "site-nav__button" %>
+            <% end %>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <% if notice.present? %>
+        <p class="flash flash--notice" role="status"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="flash flash--alert" role="alert"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
   </body>
 </html>
