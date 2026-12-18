@@ -1,0 +1,14 @@
+<h1>Create new event</h1>
+<%= form_with model: @event do |f| %> 
+<div class="field">
+    <%=f.label :location %>
+    <%=f.text_field :location %>
+</div>
+<div class="field">
+    <%=f.label :date%>
+    <%=f.date_select :date%>
+</div>
+<div class="actions">
+    <%=f.submit "Create" %>
+</div>
+<%end%>
