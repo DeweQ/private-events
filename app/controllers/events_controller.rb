@@ -4,6 +4,10 @@ class EventsController < ApplicationController
     @events = Event.all
   end
 
+  def show
+    @event = Event.find(params[:id])
+  end
+
   def new
     @event = Event.new
   end
@@ -22,6 +26,6 @@ class EventsController < ApplicationController
   private
 
   def new_event_params
-    params.expect(event: [ :location, :date ])
+    params.expect(event: [ :title, :details, :location, :date ])
   end
 end

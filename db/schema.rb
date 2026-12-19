@@ -10,13 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_125218) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_091135) do
   create_table "events", force: :cascade do |t|
     t.string "location"
     t.datetime "date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "creator_id", null: false
+    t.string "title", null: false
+    t.text "details"
     t.index ["creator_id"], name: "index_events_on_creator_id"
   end
 

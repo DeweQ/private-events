@@ -1,4 +1,8 @@
 <h1>EVENTS</h1>
 <%@events.each do |e|%>
-<div><%= e.location%> - <%= e.date%></div>
+  <div>
+    <%= link_to event_path e do%>
+    <%= e.title%> - <%= e.date.strftime("%D")%>
+    <%end%>
+  </div>
 <%end%>

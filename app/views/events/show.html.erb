@@ -1,0 +1,10 @@
+<h1><%=@event.title %></h1>
+<div>
+    <%=@event.details%>
+</div>
+<div>
+    Where: <%=@event.location%>
+</div>
+<div>
+    When: <%=@event.date.strftime("%F - %T")%>
+</div>
