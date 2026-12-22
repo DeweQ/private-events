@@ -14,6 +14,28 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #202b3c;
   background: #f7f8fa;
+  
+  /* Color Palette */
+  --color-text: #202b3c;
+  --color-text-secondary: #a7b0bf;
+  --color-text-accent: #f4f5f8;
+  --color-text-white: #fff;
+  --color-text-success: #23633a;
+  --color-text-error: #9c3928;
+  
+  --color-background: #f7f8fa;
+  --color-background-success: #edf9f0;
+  --color-background-error: #fff2ef;
+  --color-background-dark: rgb(22 25 32 / 94%);
+  
+  --color-primary: #e9684b;
+  --color-primary-hover: #d9573b;
+  
+  --color-accent: #f27b5c;
+  
+  --color-border: #2c313c;
+  --color-border-success: #b7e4c7;
+  --color-border-error: #f0c4bd;
 }
 
 * {
@@ -31,8 +53,8 @@ body {
   position: sticky;
   z-index: 10;
   top: 0;
-  border-bottom: 1px solid #e8ebef;
-  background: rgb(255 255 255 / 94%);
+  border-bottom: 1px solid #2c313c;
+  background: rgb(22 25 32 / 94%);
   backdrop-filter: blur(12px);
 }
 
@@ -51,7 +73,7 @@ body {
   flex: 0 0 auto;
   align-items: center;
   gap: 11px;
-  color: #202b3c;
+  color: #f4f5f8;
   font-size: 17px;
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -72,7 +94,7 @@ body {
 }
 
 .site-brand__accent {
-  color: #e9684b;
+  color: #f27b5c;
 }
 
 .site-nav__links {
@@ -83,7 +105,7 @@ body {
 }
 
 .site-nav__link {
-  color: #596579;
+  color: #a7b0bf;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -92,7 +114,7 @@ body {
 
 .site-nav__link:hover,
 .site-nav__link:focus-visible {
-  color: #e9684b;
+  color: #f27b5c;
 }
 
 .site-nav__button {
@@ -125,7 +147,7 @@ body {
   padding: 8px 0;
   border: 0;
   background: transparent;
-  color: #596579;
+  color: #a7b0bf;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -135,7 +157,7 @@ body {
 
 .site-nav__sign-out:hover,
 .site-nav__sign-out:focus-visible {
-  color: #e9684b;
+  color: #f27b5c;
 }
 
 .page-content {
