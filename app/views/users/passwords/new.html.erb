@@ -1,16 +1,29 @@
-<h2>Forgot your password?</h2>
+<section class="auth-session" aria-labelledby="auth-password-title">
+  <header class="page-header">
+    <div class="page-header__intro">
+      <h1 class="page-header__title" id="auth-password-title">Forgot your password?</h1>
+      <p class="page-header__subtitle">
+        Enter the email you signed up with and we'll send you a link to reset your password.
+      </p>
+    </div>
+  </header>
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
+    <%= render "users/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+    <div class="auth-form__fields">
+      <div class="auth-form__field">
+        <%= f.label :email, class: "auth-form__label" %>
+        <%= f.email_field :email, class: "auth-form__input", autofocus: true, autocomplete: "email" %>
+      </div>
+    </div>
+
+    <div class="auth-form__actions">
+      <%= f.submit "Send me password reset instructions", class: "site-nav__button" %>
+    </div>
+  <% end %>
+
+  <div class="auth-links">
+    <%= render "users/shared/links" %>
   </div>
-
-  <div class="actions">
-    <%= f.submit "Send me password reset instructions" %>
-  </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+</section>

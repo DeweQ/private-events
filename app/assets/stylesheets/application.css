@@ -781,3 +781,30 @@ body {
     margin-top: 24px;
   }
 }
+
+/* Form error summary (Devise "shared/error_messages" partial) */
+#error_explanation {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-error);
+  border-radius: 10px;
+  background: var(--color-background-error);
+  color: var(--color-text-error);
+  font-size: 14px;
+}
+
+#error_explanation h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#error_explanation ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+#error_explanation li {
+  margin: 2px 0;
+}
