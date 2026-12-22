@@ -1,8 +1,59 @@
-<h1>EVENTS</h1>
-<%@events.each do |e|%>
-  <div>
-    <%= link_to event_path e do%>
-    <%= e.title%> - <%= e.date.strftime("%D")%>
-    <%end%>
-  </div>
-<%end%>
+<section class="events-index" aria-labelledby="events-index-title">
+  <header class="page-header">
+    <div class="page-header__intro">
+      <h1 class="page-header__title" id="events-index-title">Browse events</h1>
+      <p class="page-header__subtitle">Discover what's happening and find an event worth your time.</p>
+    </div>
+
+    <% if user_signed_in? %>
+      <div class="page-header__actions">
+        <%= link_to "Create event", new_event_path, class: "site-nav__button" %>
+      </div>
+    <% end %>
+  </header>
+
+  <% if @events.any? %>
+    <ul class="events-list" role="list">
+      <% @events.each do |event| %>
+        <li class="events-list__item">
+          <a href="<%= event_path(event) %>" class="event-card">
+            <span class="event-card__title"><%= event.title %></span>
+
+            <span class="event-card__meta">
+              <span class="event-card__meta-item">
+                <span class="event-card__label">Date</span>
+                <% if event.date.present? %>
+                  <time class="event-card__value" datetime="<%= event.date.iso8601 %>">
+                    <%= event.date.strftime("%b %d, %Y") %>
+                  </time>
+                <% else %>
+                  <span class="event-card__value">Date to be announced</span>
+                <% end %>
+              </span>
+
+              <% if event.location.present? %>
+                <span class="event-card__meta-item">
+                  <span class="event-card__label">Location</span>
+                  <span class="event-card__value"><%= event.location %></span>
+                </span>
+              <% end %>
+            </span>
+
+            <span class="event-card__action">
+              View details <span class="event-card__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="events-empty">
+      <p class="events-empty__title">No events yet</p>
+      <p class="events-empty__text">Be the first to create one and invite your friends.</p>
+
+      <% if user_signed_in? %>
+        <%= link_to "Create event", new_event_path, class: "site-nav__button" %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
