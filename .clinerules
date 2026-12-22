@@ -16,9 +16,11 @@
 
 ## Git Workflow Rules (STRICT)
 
-1. **Before writing or editing ANY files:**
-   - Check the current Git branch (`git branch --show-current`).
-   - If you are on `main`, `master`, or `develop`, you MUST create and switch to a new branch first using `git checkout -b cline/<short-task-name>` (e.g., `cline/add-user-auth`).
+1. **Before writing or editing ANY files (Start of EVERY new task):**
+   - Check `git status` to ensure there are no uncommitted changes from a previous task. If there are, stop and ask the user before proceeding.
+   - ALWAYS create and switch to a new branch directly from the latest `main` using:
+     `git checkout -b cline/<short-task-name> main` (e.g., `git checkout -b cline/add-user-auth main`).
+   - NEVER run `git checkout main` (since `main` is checked out in the user's primary worktree).
    - Never commit or edit files directly on `main` or `master`.
 
 2. **During the task:**
@@ -28,3 +30,4 @@
    - Ensure all your changes are committed to the `cline/*` branch.
    - DO NOT run `git merge` or switch back to `main`/`master` automatically.
    - Stop and present a brief summary of changes, the exact branch name, and ask the user to review the code before merging.
+
