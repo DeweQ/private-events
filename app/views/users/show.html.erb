@@ -1,6 +1,6 @@
 <h1>Users#show</h1>
 <div>Username: <%= @user.username%> </div>
-<%if @user.events.any? %>
+<%if @user.created_events.any? %>
   <h2>Created events:</h2>
   <ul>
     <% @user.events.all.each do |e|%>

@@ -13,7 +13,7 @@ class EventsController < ApplicationController
   end
 
   def create
-    @event = current_user.events.new(new_event_params)
+    @event = current_user.created_events.new(new_event_params)
     if @event.save
       flash[:notice] = "Success"
       redirect_to root_path
