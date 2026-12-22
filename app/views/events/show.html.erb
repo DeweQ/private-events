@@ -1,10 +1,48 @@
-<h1><%=@event.title %></h1>
-<div>
-    <%=@event.details%>
-</div>
-<div>
-    Where: <%=@event.location%>
-</div>
-<div>
-    When: <%=@event.date.strftime("%F - %T")%>
-</div>
+<section class="event-show" aria-labelledby="event-show-title">
+  <header class="page-header">
+    <div class="page-header__intro">
+      <h1 class="page-header__title" id="event-show-title"><%= @event.title %></h1>
+      <p class="page-header__subtitle">
+        All the details you need to know before showing up.
+      </p>
+    </div>
+  </header>
+
+  <article class="event-detail">
+    <dl class="event-detail__meta">
+      <div class="event-detail__meta-item">
+        <dt class="event-card__label">When</dt>
+        <dd class="event-card__value">
+          <% if @event.date.present? %>
+            <time datetime="<%= @event.date.iso8601 %>">
+              <%= @event.date.strftime("%b %d, %Y · %H:%M") %>
+            </time>
+          <% else %>
+            Date to be announced
+          <% end %>
+        </dd>
+      </div>
+
+      <div class="event-detail__meta-item">
+        <dt class="event-card__label">Where</dt>
+        <dd class="event-card__value">
+          <% if @event.location.present? %>
+            <%= @event.location %>
+          <% else %>
+            Location to be announced
+          <% end %>
+        </dd>
+      </div>
+    </dl>
+
+    <% if @event.details.present? %>
+      <div class="event-detail__body">
+        <%= simple_format(sanitize(@event.details), class: "event-detail__paragraph") %>
+      </div>
+    <% end %>
+  </article>
+
+  <div class="event-detail__actions">
+    <%= link_to "Back to events", events_path, class: "event-detail__back" %>
+  </div>
+</section>
