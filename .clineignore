@@ -1,0 +1,31 @@
+# Logs, temp & storage
+log/
+tmp/
+storage/
+coverage/
+.git/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Compiled frontend assets & sourcemaps
+public/assets/
+public/packs/
+public/vite/
+app/assets/builds/
+*.min.js
+*.min.css
+*.js.map
+*.css.map
+
+# Heavy static & binary files
+app/assets/fonts/
+app/assets/images/
+public/*.ico
+public/*.png
+public/*.jpg
+public/*.webp
+
+# Database history (use db/schema.rb instead)
+db/migrate/*.rb

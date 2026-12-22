@@ -1,0 +1,30 @@
+# Project Stack & General Rules
+- Framework: Ruby on Rails. Always run Rails and Ruby commands via `bundle exec` (e.g., `bundle exec rubocop`, `bundle exec rspec`).
+- Backend & DB: Keep controllers thin. Check `db/schema.rb` before writing queries or referencing model attributes; never modify `db/schema.rb` manually.
+- Testing Discipline: Do NOT write, edit, or run tests unless explicitly requested in the prompt. Never touch `test/fixtures/` or `spec/factories/` unless asked.
+
+# Frontend Rules
+- Views & Templates: Write clean, semantic HTML in ERB/ViewComponent templates. Extract repeated markup into partials (`_partial.html.erb`) or components.
+- Styling: Use the project's existing CSS framework (check `package.json`, `Gemfile`, or `app/assets/stylesheets/` first — e.g., Tailwind CSS or Bootstrap). Reuse existing utility classes, variables, and design patterns. Avoid inline `style="..."` attributes unless values are dynamically calculated.
+- JavaScript & Interactivity: Prefer Hotwire (Turbo Frames, Turbo Streams) and Stimulus controllers (`app/javascript/controllers/`) over custom vanilla JS event listeners or jQuery. Keep Stimulus controllers small, single-purpose, and cleanly disconnected on teardown.
+- Responsiveness & Accessibility: Ensure layouts are mobile-first responsive and include proper `aria-*` attributes, `<label>` tags, and focus states for interactive elements.
+
+# Agent Workflow & Context Hygiene
+- Read before edit: Read `app/views/layouts/application.html.erb` and the target view/controller first to understand the layout structure, CSS classes, and available instance variables.
+- Minimal diffs: When editing existing views or stylesheets, update only the relevant block rather than rewriting the entire file.
+- Visual feedback: If the user attaches a screenshot of a UI issue or mockup, analyze spacing, alignment, colors, and hierarchy carefully before proposing CSS/HTML changes.
+
+## Git Workflow Rules (STRICT)
+
+1. **Before writing or editing ANY files:**
+   - Check the current Git branch (`git branch --show-current`).
+   - If you are on `main`, `master`, or `develop`, you MUST create and switch to a new branch first using `git checkout -b cline/<short-task-name>` (e.g., `cline/add-user-auth`).
+   - Never commit or edit files directly on `main` or `master`.
+
+2. **During the task:**
+   - Make logical, small commits in your `cline/*` branch as you complete parts of the task.
+
+3. **After finishing the task:**
+   - Ensure all your changes are committed to the `cline/*` branch.
+   - DO NOT run `git merge` or switch back to `main`/`master` automatically.
+   - Stop and present a brief summary of changes, the exact branch name, and ask the user to review the code before merging.
