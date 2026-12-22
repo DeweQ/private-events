@@ -3,7 +3,7 @@
 <%if @user.created_events.any? %>
   <h2>Created events:</h2>
   <ul>
-    <% @user.events.all.each do |e|%>
+    <% @user.created_events.all.each do |e|%>
     <li> <%= e.location %> - <%= e.date %></li>
     <%end%>
   </ul>
