@@ -1,10 +1,77 @@
-<h1>Users#show</h1>
-<div>Username: <%= @user.username%> </div>
-<%if @user.created_events.any? %>
-  <h2>Created events:</h2>
-  <ul>
-    <% @user.created_events.all.each do |e|%>
-    <li> <%= e.location %> - <%= e.date %></li>
-    <%end%>
-  </ul>
-<%end%>
+<section class="user-show" aria-labelledby="user-show-title">
+  <header class="page-header">
+    <div class="page-header__intro">
+      <h1 class="page-header__title" id="user-show-title"><%= @user.username %></h1>
+      <p class="page-header__subtitle">
+        Your account and the events you have created so far.
+      </p>
+    </div>
+  </header>
+
+  <article class="user-profile">
+    <span class="user-profile__avatar" aria-hidden="true"><%= @user.username.to_s.first&.upcase %></span>
+
+    <dl class="user-profile__meta">
+      <div class="user-profile__meta-item">
+        <dt class="event-card__label">Email</dt>
+        <dd class="event-card__value"><%= @user.email %></dd>
+      </div>
+
+      <div class="user-profile__meta-item">
+        <dt class="event-card__label">Member since</dt>
+        <dd class="event-card__value">
+          <time datetime="<%= @user.created_at.iso8601 %>">
+            <%= @user.created_at.strftime("%b %d, %Y") %>
+          </time>
+        </dd>
+      </div>
+    </dl>
+  </article>
+
+  <div class="user-events">
+    <h2 class="user-events__title">Created events</h2>
+
+    <% if @user.created_events.any? %>
+      <ul class="events-list" role="list">
+        <% @user.created_events.all.each do |event| %>
+          <li class="events-list__item">
+            <a href="<%= event_path(event) %>" class="event-card">
+              <span class="event-card__title"><%= event.title %></span>
+
+              <span class="event-card__meta">
+                <span class="event-card__meta-item">
+                  <span class="event-card__label">Date</span>
+                  <% if event.date.present? %>
+                    <time class="event-card__value" datetime="<%= event.date.iso8601 %>">
+                      <%= event.date.strftime("%b %d, %Y") %>
+                    </time>
+                  <% else %>
+                    <span class="event-card__value">Date to be announced</span>
+                  <% end %>
+                </span>
+
+                <% if event.location.present? %>
+                  <span class="event-card__meta-item">
+                    <span class="event-card__label">Location</span>
+                    <span class="event-card__value"><%= event.location %></span>
+                  </span>
+                <% end %>
+              </span>
+
+              <span class="event-card__action">
+                View details <span class="event-card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="events-empty">
+        <p class="events-empty__title">No events yet</p>
+        <p class="events-empty__text">Create your first event and invite your friends.</p>
+
+        <%= link_to "Create event", new_event_path, class: "site-nav__button" %>
+      </div>
+    <% end %>
+  </div>
+</section>

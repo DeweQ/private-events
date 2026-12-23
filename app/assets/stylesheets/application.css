@@ -782,6 +782,89 @@ body {
   }
 }
 
+/* ============================================================
+   User profile / show (consistent with .event-show design)
+   ============================================================ */
+.user-show {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border: 1px solid rgb(44 49 60 / 8%);
+  border-radius: 16px;
+  background: var(--color-text-white);
+  box-shadow: 0 1px 2px rgb(22 25 32 / 4%);
+}
+
+.user-profile__avatar {
+  display: grid;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--color-primary);
+  color: var(--color-text-white);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.user-profile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 48px;
+  margin: 0;
+}
+
+.user-profile__meta-item {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-profile__meta-item .event-card__value {
+  font-size: 16px;
+}
+
+.user-events {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+}
+
+.user-events__title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .user-profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .user-profile__meta {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .user-events {
+    margin-top: 28px;
+  }
+}
+
 /* Form error summary (Devise "shared/error_messages" partial) */
 #error_explanation {
   margin-bottom: 20px;
