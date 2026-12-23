@@ -8,6 +8,7 @@
 - Styling: Use the project's existing CSS framework (check `package.json`, `Gemfile`, or `app/assets/stylesheets/` first — e.g., Tailwind CSS or Bootstrap). Reuse existing utility classes, variables, and design patterns. Avoid inline `style="..."` attributes unless values are dynamically calculated.
 - JavaScript & Interactivity: Prefer Hotwire (Turbo Frames, Turbo Streams) and Stimulus controllers (`app/javascript/controllers/`) over custom vanilla JS event listeners or jQuery. Keep Stimulus controllers small, single-purpose, and cleanly disconnected on teardown.
 - Responsiveness & Accessibility: Ensure layouts are mobile-first responsive and include proper `aria-*` attributes, `<label>` tags, and focus states for interactive elements.
+- Do not run integrations test unless asked. Ask for a screenshot of a result instead.
 
 # Agent Workflow & Context Hygiene
 - Read before edit: Read `app/views/layouts/application.html.erb` and the target view/controller first to understand the layout structure, CSS classes, and available instance variables.
