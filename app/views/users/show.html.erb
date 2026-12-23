@@ -74,33 +74,41 @@
       </div>
     <% end %>
 
-    <%if @user.attended_events.any? %>
-      <h2>Attended events</h2>
-      <% upcoming_events = @user.attended_events.where(date: Date.today..) %>
-      <% if upcoming_events.any? %>
-        <h3>Upcoming</h3>
-        <ul>
-          <% upcoming_events.each do |event|%>
-            <li> 
-              <%= link_to event_path(event) do%>
-                <span><%= event.title %></span>
-              <%end%>
-            </li>
-          <%end%>
-        </ul>
-      <%end%>
-      <% past_events = @user.attended_events.where(date: ..Date.today - 1.days)%>
-      <% if past_events.any? %>
-        <h3>Past events</h3>
-        <ul>
-          <% past_events.each do |event|%>
-            <li> 
-              <%= link_to event_path(event) do%>
-                <span><%= event.title %></span>
-              <%end%>
-            </li>
-          <%end%>
-        </ul>
-      <%end%>
-    <%end%>
+    <% if @user.attended_events.any? %>
+      <div class="attended-events">
+        <h2 class="attended-events__title">Attended events</h2>
+
+        <% upcoming_events = @user.attended_events.where(date: Date.today..) %>
+        <% if upcoming_events.any? %>
+          <div class="attended-events__group">
+            <h3 class="attended-events__group-title">Upcoming</h3>
+            <ul class="attended-events__list" role="list">
+              <% upcoming_events.each do |event| %>
+                <li class="attended-events__list-item">
+                  <%= link_to event_path(event), class: "attended-events__link" do %>
+                    <span class="attended-events__link-title"><%= event.title %></span>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <% past_events = @user.attended_events.where(date: ..Date.today - 1.days) %>
+        <% if past_events.any? %>
+          <div class="attended-events__group">
+            <h3 class="attended-events__group-title">Past events</h3>
+            <ul class="attended-events__list" role="list">
+              <% past_events.each do |event| %>
+                <li class="attended-events__list-item">
+                  <%= link_to event_path(event), class: "attended-events__link" do %>
+                    <span class="attended-events__link-title"><%= event.title %></span>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
 </section>

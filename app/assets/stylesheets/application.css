@@ -962,6 +962,107 @@ body {
   }
 }
 
+/* ============================================================
+   Attended events (consistent with .user-show design)
+   ============================================================ */
+.attended-events {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  padding: 28px 32px;
+  border: 1px solid rgb(44 49 60 / 8%);
+  border-radius: 16px;
+  background: var(--color-text-white);
+  box-shadow: 0 1px 2px rgb(22 25 32 / 4%);
+}
+
+.attended-events__title {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.attended-events__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.attended-events__group + .attended-events__group {
+  margin-top: 24px;
+}
+
+.attended-events__group-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(32 43 60 / 60%);
+}
+
+.attended-events__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attended-events__list-item {
+  display: flex;
+}
+
+.attended-events__link {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.attended-events__link:hover,
+.attended-events__link:focus-visible {
+  background: var(--color-background);
+  color: var(--color-primary-hover);
+}
+
+.attended-events__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.attended-events__link-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .attended-events {
+    margin-top: 28px;
+    padding: 20px;
+  }
+
+  .attended-events__title {
+    margin-bottom: 18px;
+    font-size: 18px;
+  }
+
+  .attended-events__link {
+    padding: 10px 10px;
+  }
+}
+
 /* Form error summary (Devise "shared/error_messages" partial) */
 #error_explanation {
   margin-bottom: 20px;
