@@ -45,22 +45,27 @@
 
   <div class="event-detail__actions">
     <%= link_to "Back to events", events_path, class: "event-detail__back" %>
-    <% if user_signed_in?%>
-      <%if current_user.attended_events.any?(@event) %>
-        <%= link_to "Won't go", attendances_destroy_path(id: @event.id), data: { turbo_method: :delete } %>
-      <%else%>
-        <%= link_to "JOIN!", attendances_create_path(id: @event.id), data: { turbo_method: :post } %>
+    <% if user_signed_in? %>
+      <% if @event.attendees.include?(current_user) %>
+        <%= link_to "Won't go", attendances_destroy_path(id: @event.id), class: "event-detail__attend event-detail__attend--cancel", data: { turbo_method: :delete } %>
+      <% else %>
+        <%= link_to "JOIN!", attendances_create_path(id: @event.id), class: "event-detail__attend event-detail__attend--join", data: { turbo_method: :post } %>
       <% end %>
-    <%end%>
+    <% end %>
   </div>
+
   <% if @event.attendees.any? %>
-    List of attendees
-  <ul>
-    <% @event.attendees.each do |a|%>
-    <li>
-      <%= a.username %>
-    </li>
-    <%end%>
-  </ul>
-  <%end%>
+    <div class="event-detail__attendees">
+      <h2 class="event-detail__attendees-title">
+        Attending &middot; <%= @event.attendees.size %>
+      </h2>
+      <ul class="event-detail__attendees-list">
+        <% @event.attendees.each do |attendee| %>
+          <li class="event-detail__attendees-item">
+            <%= attendee.username %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 </section>
