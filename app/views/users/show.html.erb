@@ -73,5 +73,44 @@
         <%= link_to "Create event", new_event_path, class: "site-nav__button" %>
       </div>
     <% end %>
+
+    <%if @user.attended_events.any? %>
+    <div class="user-events">
+      <h2 class="user-events__title">Attended events</h2>
+      <ul class="events-list" role="list">
+        <% @user.attended_events.each do |event|%>
+          <li class="events-list__item">
+            <a href="<%= event_path(event) %>" class="event-card">
+              <span class="event-card__title"><%= event.title %></span>
+
+              <span class="event-card__meta">
+                <span class="event-card__meta-item">
+                  <span class="event-card__label">Date</span>
+                  <% if event.date.present? %>
+                    <time class="event-card__value" datetime="<%= event.date.iso8601 %>">
+                      <%= event.date.strftime("%b %d, %Y") %>
+                    </time>
+                  <% else %>
+                    <span class="event-card__value">Date to be announced</span>
+                  <% end %>
+                </span>
+
+                <% if event.location.present? %>
+                  <span class="event-card__meta-item">
+                    <span class="event-card__label">Location</span>
+                    <span class="event-card__value"><%= event.location %></span>
+                  </span>
+                <% end %>
+              </span>
+
+              <span class="event-card__action">
+                View details <span class="event-card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        <%end%>
+      </ul>
+    </div>
   </div>
+  <%end%>
 </section>

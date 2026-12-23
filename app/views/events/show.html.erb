@@ -40,9 +40,27 @@
         <%= simple_format(sanitize(@event.details), class: "event-detail__paragraph") %>
       </div>
     <% end %>
+
   </article>
 
   <div class="event-detail__actions">
     <%= link_to "Back to events", events_path, class: "event-detail__back" %>
+    <% if user_signed_in?%>
+      <%if current_user.attended_events.any?(@event) %>
+        <%= link_to "Won't go", attendances_destroy_path(id: @event.id), data: { turbo_method: :delete } %>
+      <%else%>
+        <%= link_to "JOIN!", attendances_create_path(id: @event.id), data: { turbo_method: :post } %>
+      <% end %>
+    <%end%>
   </div>
+  <% if @event.attendees.any? %>
+    List of attendees
+  <ul>
+    <% @event.attendees.each do |a|%>
+    <li>
+      <%= a.username %>
+    </li>
+    <%end%>
+  </ul>
+  <%end%>
 </section>
