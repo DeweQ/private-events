@@ -12,9 +12,11 @@
     <% end %>
   </header>
 
-  <% if @events.any? %>
+<% if @events.any? %>
+  <% if @events.upcoming.any? %>
+  <h2 class="title">Upcoming events</h2>
     <ul class="events-list" role="list">
-      <% @events.each do |event| %>
+      <% @events.upcoming.each do |event| %>
         <li class="events-list__item">
           <a href="<%= event_path(event) %>" class="event-card">
             <span class="event-card__title"><%= event.title %></span>
@@ -46,6 +48,43 @@
         </li>
       <% end %>
     </ul>
+    <%end%>
+    <% if @events.past.any? %>
+  <h2 class="title">Past events</h2>
+    <ul class="events-list" role="list">
+      <% @events.past.each do |event| %>
+        <li class="events-list__item">
+          <a href="<%= event_path(event) %>" class="event-card">
+            <span class="event-card__title"><%= event.title %></span>
+
+            <span class="event-card__meta">
+              <span class="event-card__meta-item">
+                <span class="event-card__label">Date</span>
+                <% if event.date.present? %>
+                  <time class="event-card__value" datetime="<%= event.date.iso8601 %>">
+                    <%= event.date.strftime("%b %d, %Y") %>
+                  </time>
+                <% else %>
+                  <span class="event-card__value">Date to be announced</span>
+                <% end %>
+              </span>
+
+              <% if event.location.present? %>
+                <span class="event-card__meta-item">
+                  <span class="event-card__label">Location</span>
+                  <span class="event-card__value"><%= event.location %></span>
+                </span>
+              <% end %>
+            </span>
+
+            <span class="event-card__action">
+              View details <span class="event-card__arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+    <%end%>
   <% else %>
     <div class="events-empty">
       <p class="events-empty__title">No events yet</p>
